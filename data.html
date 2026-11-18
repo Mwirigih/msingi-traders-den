@@ -123,8 +123,22 @@ nav .links a.on{color:var(--gold)}.brand{white-space:nowrap}
 .tile{display:block}.tile h3{margin-bottom:6px}.tile .go{display:inline-block;margin-top:12px;color:var(--cyan);font-weight:700;font-size:.9rem}
 .bot{display:flex;flex-direction:column;gap:12px}.bot .bl{width:72px;height:72px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.bot .bl img{width:100%;height:100%;display:block}
 .bot .btn{align-self:flex-start}
-@media(max-width:1060px){nav .links{display:none}.burger{display:block;margin-left:auto;margin-right:10px}nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(4,7,15,.97);padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}}
+@media(max-width:1200px){nav .links{display:none}.burger{display:block;margin-left:auto;margin-right:10px}nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(4,7,15,.97);padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}}
 @media(max-width:480px){.brand{font-size:.72rem}.brand svg,.brand img{width:28px;height:28px}nav .btn.p{padding:8px 12px!important;font-size:.8rem}}
+</style>
+<style>
+/* navbar fix: no wrapping, logo never shrinks */
+.links a{white-space:nowrap}
+.links{gap:20px;align-items:center}
+nav .wrap{gap:14px}
+.brand{flex-shrink:0}
+.brand .lg{display:inline-flex;flex-shrink:0;width:34px;height:34px;overflow:hidden;border-radius:50%}
+.brand img,.brand svg{flex-shrink:0;object-fit:contain}
+nav .btn.p{white-space:nowrap;flex-shrink:0}
+@media(max-width:400px){nav .wrap{padding:0 12px;gap:8px}.brand{font-size:.6rem;letter-spacing:.04em;gap:6px}.brand .lg,.brand svg,.brand img{width:26px;height:26px}.burger{margin-right:0;padding:5px 9px}nav .btn.p{padding:7px 10px!important}}
+@media(max-width:1200px){nav.open .links{background:#060a16;box-shadow:0 18px 40px rgba(0,0,0,.6)}}
+@media(min-width:1000px){.pg>.ph{flex-basis:calc((100% - 64px)/5)}}
+@media(min-width:561px) and (max-width:999px){.pg>.ph{flex-basis:calc((100% - 32px)/3)}}
 </style>
 </head>
 <body>
@@ -145,9 +159,9 @@ nav .links a.on{color:var(--gold)}.brand{white-space:nowrap}
 <div>© <span id="y"></span> Msingi Traders Den. All rights reserved.</div></div></footer>
 <script>
 // ===== EDIT ME =====
-const LOGO_SRC = "assets/logo.webp";
+const LOGO_SRC = "/assets/logo.webp";
 // ===================
-document.querySelectorAll(".lg").forEach(e=>e.innerHTML='<img alt="Msingi Traders Den logo" src="'+LOGO_SRC+'">');
+document.querySelectorAll(".lg").forEach(e=>{const im=new Image();im.alt="";im.src=LOGO_SRC;im.onload=()=>{e.innerHTML="";e.appendChild(im)};/* if it fails, the built-in SVG logo stays */});
 document.getElementById("y").textContent=new Date().getFullYear();
 
 const PARTNERS = [                         // name, url, bg (tile colour), logo (data URI)
