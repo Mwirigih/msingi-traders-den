@@ -177,6 +177,26 @@ nav .links a{white-space:nowrap}nav .links{gap:20px}nav .links a.on{color:var(--
 <div class="links"><a href="index.html">Home</a><a href="data.html">Data</a><a href="founder.html">Meet the Founder</a><a href="community.html">Community</a><a href="tools.html">Tools</a><a href="contact.html">Contact</a></div>
 <div>© <span id="y"></span> Msingi Traders Den. All rights reserved.</div></div></footer>
 <script>
+(function(){
+const c=document.getElementById("bg");if(!c)return;
+const x=c.getContext("2d"),CW=14,STEP=26,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,candles=[],off=0;
+function size(){const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function make(o){const cl=Math.min(.92,Math.max(.08,o+(Math.random()-.5)*.12+(.5-o)*.05));
+return{o:o,c:cl,h:Math.max(o,cl)+Math.random()*.05,l:Math.min(o,cl)-Math.random()*.05}}
+function fill(){if(!candles.length)candles.push(make(.5));while(candles.length*STEP<W+STEP*3)candles.push(make(candles[candles.length-1].c))}
+const Y=v=>H*(.12+.76*(1-v));
+function draw(){x.clearRect(0,0,W,H);
+candles.forEach((k,i)=>{const px=i*STEP-off,up=k.c>=k.o,col=up?"#22c55e":"#ef4444";
+x.shadowColor=col;x.shadowBlur=14;x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2;
+x.beginPath();x.moveTo(px+CW/2,Y(k.h));x.lineTo(px+CW/2,Y(k.l));x.stroke();
+const t=Y(Math.max(k.o,k.c)),h=Math.max(3,Math.abs(Y(k.o)-Y(k.c)));x.fillRect(px,t,CW,h)})}
+function tick(){off+=.35;if(off>=STEP){off-=STEP;candles.shift();candles.push(make(candles[candles.length-1].c))}draw();requestAnimationFrame(tick)}
+size();fill();draw();if(!reduce)requestAnimationFrame(tick);
+addEventListener("resize",()=>{size();fill();draw()});
+})();
+</script>
+<script>
 const y=document.getElementById("y");if(y)y.textContent=new Date().getFullYear();
 const b=document.querySelector(".burger"),n=document.querySelector("nav");
 if(b&&n)b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});
