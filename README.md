@@ -28,7 +28,7 @@ index.html        # Home: hero, explore tiles, exchange partners
 data.html         # Data: animated community stats
 founder.html      # Meet the Founder: track record and Sodex PnL cards
 community.html    # Community: Trade / Learn / Build / Grow
-tools.html        # Tools: trading bots (Trigger Bot, Spoiler Trading Bot)
+tools.html        # Tools: trading bots (Trigger Bot, Wire Me  and Msingi Desk Bot)
 contact.html      # Contact: Telegram, socials, email, Become a Partner
 assets/logo.webp  # shared logo used in the nav and footer
 favicon/          # favicon files (copy favicon.ico to the site root)
